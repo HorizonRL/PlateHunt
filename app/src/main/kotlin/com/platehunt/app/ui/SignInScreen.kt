@@ -36,9 +36,8 @@ import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.platehunt.app.BuildConfig
 import com.platehunt.app.data.Countries
-import com.platehunt.app.ui.components.GlowBackground
-import com.platehunt.app.ui.components.GradientButton
-import com.platehunt.app.ui.components.GradientText
+import com.platehunt.app.ui.components.AppBackground
+import com.platehunt.app.ui.components.PrimaryButton
 import com.platehunt.app.ui.components.PlateBadge
 import kotlinx.coroutines.launch
 
@@ -59,7 +58,7 @@ fun SignInScreen(vm: AppViewModel) {
   var busy by remember { mutableStateOf(false) }
   var error by remember { mutableStateOf<String?>(null) }
 
-  GlowBackground {
+  AppBackground {
     Column(
       Modifier.fillMaxSize().safeDrawingPadding().padding(28.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
@@ -72,7 +71,7 @@ fun SignInScreen(vm: AppViewModel) {
         }
       }
       Spacer(Modifier.height(36.dp))
-      GradientText("PlateHunt", MaterialTheme.typography.displayLarge)
+      Text("PlateHunt", style = MaterialTheme.typography.displayLarge)
       Spacer(Modifier.height(10.dp))
       Text(
         "Spot plates from other countries on the road.\nCollect them all.",
@@ -81,7 +80,7 @@ fun SignInScreen(vm: AppViewModel) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
       Spacer(Modifier.height(48.dp))
-      GradientButton(
+      PrimaryButton(
         text = if (busy) "Signing in…" else "Continue with Google",
         enabled = !busy,
         modifier = Modifier.fillMaxWidth(),

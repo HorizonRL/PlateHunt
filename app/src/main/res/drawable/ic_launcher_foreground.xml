@@ -18,7 +18,4 @@
         <path android:fillColor="#FF0B0B12"
             android:pathData="M58,47h4v5.5h6v-5.5h4v14h-4v-5h-6v5h-4z" />
     </group>
-    <!-- sparkle -->
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M76,28l1.6,4.4 4.4,1.6 -4.4,1.6 -1.6,4.4 -1.6,-4.4 -4.4,-1.6 4.4,-1.6z" />
 </vector>

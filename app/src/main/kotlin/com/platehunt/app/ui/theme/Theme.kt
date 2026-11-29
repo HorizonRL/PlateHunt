@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -18,20 +17,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.platehunt.app.data.ThemeMode
 
-// Neon "web3" accents on top of calm, Apple-like neutrals.
-val Violet = Color(0xFF7C5CFF)
-val Cyan = Color(0xFF22D3EE)
-val Pink = Color(0xFFFF4FD8)
-val Lime = Color(0xFFB8FF5C)
-val Amber = Color(0xFFFFC53D)
+// Calm, Apple-like neutrals with one accent taken from the EU plate: road-sign blue + plate yellow.
+val PlateBlue = Color(0xFF1F5BD8)
+val PlateBlueBright = Color(0xFF3B7BF6)
+val PlateYellow = Color(0xFFFFCC00)
 val EuBlue = Color(0xFF003399)
-val EuYellow = Color(0xFFFFCC00)
+val EuYellow = PlateYellow
 
 @Immutable
 data class Glass(
-  val background: Brush,
-  val glowA: Color,
-  val glowB: Color,
+  val background: Color,
   val card: Color,
   val cardBorder: Color,
   val subtle: Color,
@@ -39,45 +34,67 @@ data class Glass(
 )
 
 val LocalGlass = staticCompositionLocalOf {
-  Glass(Brush.verticalGradient(listOf(Color.Black, Color.Black)), Violet, Cyan, Color.White, Color.White, Color.Gray, true)
+  Glass(Color.Black, Color.White, Color.White, Color.Gray, true)
 }
 
-val AccentGradient = Brush.linearGradient(listOf(Violet, Pink, Cyan))
-val AccentGradientSoft = Brush.linearGradient(listOf(Violet, Cyan))
-
 private val DarkColors = darkColorScheme(
-  primary = Violet,
+  primary = PlateBlueBright,
   onPrimary = Color.White,
-  secondary = Cyan,
-  onSecondary = Color(0xFF00141A),
-  tertiary = Pink,
-  background = Color(0xFF07070C),
-  onBackground = Color(0xFFF4F4F8),
-  surface = Color(0xFF111118),
-  onSurface = Color(0xFFF4F4F8),
-  surfaceVariant = Color(0xFF1C1C26),
-  onSurfaceVariant = Color(0xFFA3A3B5),
-  surfaceContainerHigh = Color(0xFF191922),
-  surfaceContainer = Color(0xFF15151D),
-  outline = Color(0xFF3A3A4A),
-  error = Color(0xFFFF5A6E),
+  secondary = PlateBlueBright,
+  onSecondary = Color.White,
+  tertiary = PlateYellow,
+  background = Color(0xFF0C0C0D),
+  onBackground = Color(0xFFF2F2F2),
+  surface = Color(0xFF18181A),
+  onSurface = Color(0xFFF2F2F2),
+  surfaceVariant = Color(0xFF232325),
+  onSurfaceVariant = Color(0xFF98989E),
+  surfaceContainerHighest = Color(0xFF2A2A2C),
+  surfaceContainerHigh = Color(0xFF232325),
+  surfaceContainer = Color(0xFF1C1C1E),
+  surfaceContainerLow = Color(0xFF1C1C1E),
+  surfaceContainerLowest = Color(0xFF0C0C0D),
+  surfaceTint = Color.Transparent,
+  primaryContainer = Color(0xFF1B3A73),
+  onPrimaryContainer = Color(0xFFDCE6FF),
+  secondaryContainer = Color(0xFF2C2C2E),
+  onSecondaryContainer = Color(0xFFF2F2F2),
+  tertiaryContainer = Color(0xFF4A3B00),
+  onTertiaryContainer = Color(0xFFFFE58A),
+  inversePrimary = PlateBlue,
+  outline = Color(0xFF38383A),
+  outlineVariant = Color(0xFF2C2C2E),
+  error = Color(0xFFFF453A),
 )
 
 private val LightColors = lightColorScheme(
-  primary = Color(0xFF6242F5),
+  primary = PlateBlue,
   onPrimary = Color.White,
-  secondary = Color(0xFF0891B2),
-  tertiary = Color(0xFFD926B4),
-  background = Color(0xFFF5F5FA),
-  onBackground = Color(0xFF0B0B12),
+  secondary = PlateBlue,
+  onSecondary = Color.White,
+  tertiary = Color(0xFFB38600),
+  background = Color(0xFFF2F2F7),
+  onBackground = Color(0xFF111113),
   surface = Color.White,
-  onSurface = Color(0xFF0B0B12),
-  surfaceVariant = Color(0xFFEDEDF4),
-  onSurfaceVariant = Color(0xFF64647A),
-  surfaceContainerHigh = Color(0xFFF0F0F6),
-  surfaceContainer = Color(0xFFF7F7FB),
-  outline = Color(0xFFD6D6E2),
-  error = Color(0xFFE5294A),
+  onSurface = Color(0xFF111113),
+  surfaceVariant = Color(0xFFE9E9EE),
+  onSurfaceVariant = Color(0xFF6C6C72),
+  surfaceContainerHighest = Color(0xFFE5E5EA),
+  surfaceContainerHigh = Color(0xFFF0F0F4),
+  surfaceContainer = Color(0xFFF7F7FA),
+  surfaceContainerLow = Color.White,
+  surfaceContainerLowest = Color.White,
+  surfaceTint = Color.Transparent,
+  primaryContainer = Color(0xFFDCE6FF),
+  onPrimaryContainer = Color(0xFF0B2A66),
+  secondaryContainer = Color(0xFFE5E5EA),
+  onSecondaryContainer = Color(0xFF111113),
+  tertiaryContainer = Color(0xFFFFF0B3),
+  onTertiaryContainer = Color(0xFF4A3B00),
+  inversePrimary = PlateBlueBright,
+  outline = Color(0xFFD1D1D6),
+  outlineVariant = Color(0xFFE5E5EA),
+  error = Color(0xFFD70015),
 )
 
 private val Rounded = FontFamily.SansSerif
@@ -102,20 +119,16 @@ fun PlateHuntTheme(mode: ThemeMode, content: @Composable () -> Unit) {
     ThemeMode.LIGHT -> false
   }
   val glass = if (dark) Glass(
-    background = Brush.verticalGradient(listOf(Color(0xFF0B0A16), Color(0xFF07070C))),
-    glowA = Violet.copy(alpha = 0.35f),
-    glowB = Cyan.copy(alpha = 0.22f),
-    card = Color.White.copy(alpha = 0.06f),
-    cardBorder = Color.White.copy(alpha = 0.10f),
-    subtle = Color.White.copy(alpha = 0.04f),
+    background = Color(0xFF0C0C0D),
+    card = Color(0xFF18181A),
+    cardBorder = Color.White.copy(alpha = 0.06f),
+    subtle = Color.White.copy(alpha = 0.06f),
     isDark = true,
   ) else Glass(
-    background = Brush.verticalGradient(listOf(Color(0xFFF7F5FF), Color(0xFFF2F6FA))),
-    glowA = Violet.copy(alpha = 0.18f),
-    glowB = Cyan.copy(alpha = 0.16f),
-    card = Color.White.copy(alpha = 0.78f),
-    cardBorder = Color(0xFF0B0B12).copy(alpha = 0.06f),
-    subtle = Color(0xFF0B0B12).copy(alpha = 0.04f),
+    background = Color(0xFFF2F2F7),
+    card = Color.White,
+    cardBorder = Color.Black.copy(alpha = 0.05f),
+    subtle = Color.Black.copy(alpha = 0.04f),
     isDark = false,
   )
   val colors = if (dark) DarkColors else LightColors

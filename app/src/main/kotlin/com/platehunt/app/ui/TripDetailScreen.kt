@@ -63,9 +63,8 @@ import com.platehunt.app.ui.components.Avatar
 import com.platehunt.app.ui.components.Chip
 import com.platehunt.app.ui.components.EmptyState
 import com.platehunt.app.ui.components.GlassCard
-import com.platehunt.app.ui.components.GlowBackground
-import com.platehunt.app.ui.components.GradientButton
-import com.platehunt.app.ui.components.GradientText
+import com.platehunt.app.ui.components.AppBackground
+import com.platehunt.app.ui.components.PrimaryButton
 import com.platehunt.app.ui.components.PlateBadge
 import com.platehunt.app.ui.components.SectionLabel
 import java.text.NumberFormat
@@ -103,7 +102,7 @@ fun TripDetailScreen(trip: Trip, me: User, vm: AppViewModel, onBack: () -> Unit)
     }
   }
 
-  GlowBackground {
+  AppBackground {
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
       // Top bar
       Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -145,7 +144,7 @@ fun TripDetailScreen(trip: Trip, me: User, vm: AppViewModel, onBack: () -> Unit)
         item {
           GlassCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
             Row(verticalAlignment = Alignment.Bottom) {
-              GradientText("${trip.count}", MaterialTheme.typography.displayLarge)
+              Text("${trip.count}", style = MaterialTheme.typography.displayLarge)
               Text(
                 if (trip.count == 1) " country found" else " countries found",
                 style = MaterialTheme.typography.titleMedium,
@@ -274,14 +273,14 @@ private fun ShareDialog(trip: Trip, onDismiss: () -> Unit) {
           color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))
-        GradientText(
+        Text(
           trip.inviteCode.chunked(3).joinToString(" "),
-          MaterialTheme.typography.displayMedium.copy(fontFamily = FontFamily.Monospace, letterSpacing = 4.sp),
-          Modifier.clickable { clipboard.setText(AnnotatedString(trip.inviteCode)) },
+          style = MaterialTheme.typography.displayMedium.copy(fontFamily = FontFamily.Monospace, letterSpacing = 4.sp),
+          modifier = Modifier.clickable { clipboard.setText(AnnotatedString(trip.inviteCode)) },
         )
         Text("Tap the code to copy", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(18.dp))
-        GradientButton("Share invite", Modifier.fillMaxWidth()) {
+        PrimaryButton("Share invite", Modifier.fillMaxWidth()) {
           val text = "Join my PlateHunt trip “${trip.name}” 🚗\n\nOpen PlateHunt → Join with code → ${trip.inviteCode}\n" +
             "or tap: platehunt://join/${trip.inviteCode}"
           val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)

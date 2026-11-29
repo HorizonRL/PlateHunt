@@ -35,11 +35,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.platehunt.app.data.Country
-import com.platehunt.app.ui.theme.Amber
-import com.platehunt.app.ui.theme.Cyan
-import com.platehunt.app.ui.theme.Lime
-import com.platehunt.app.ui.theme.Pink
-import com.platehunt.app.ui.theme.Violet
+import com.platehunt.app.ui.theme.EuBlue
+import com.platehunt.app.ui.theme.PlateBlueBright
+import com.platehunt.app.ui.theme.PlateYellow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.cos
@@ -62,7 +60,7 @@ fun CelebrationOverlay(country: Country, totalUnique: Int, onDone: () -> Unit) {
   val flagScale = remember { Animatable(0.2f) }
   val textAlpha = remember { Animatable(0f) }
   val pieces = remember {
-    val colors = listOf(Violet, Pink, Cyan, Lime, Amber, Color.White)
+    val colors = listOf(PlateYellow, PlateYellow, PlateBlueBright, EuBlue, Color.White, Color(0xFFE5383B), Color(0xFF2BA84A))
     List(160) {
       Piece(
         angle = Random.nextFloat() * 360f,
@@ -89,7 +87,7 @@ fun CelebrationOverlay(country: Country, totalUnique: Int, onDone: () -> Unit) {
   Box(
     Modifier
       .fillMaxSize()
-      .background(Color(0xFF07070C).copy(alpha = 0.93f))
+      .background(Color(0xFF0C0C0D).copy(alpha = 0.94f))
       .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDone),
     contentAlignment = Alignment.Center,
   ) {
@@ -115,7 +113,7 @@ fun CelebrationOverlay(country: Country, totalUnique: Int, onDone: () -> Unit) {
       )
       Spacer(Modifier.height(12.dp))
       Column(Modifier.graphicsLayer { alpha = textAlpha.value }, horizontalAlignment = Alignment.CenterHorizontally) {
-        GradientText("NEW COUNTRY!", MaterialTheme.typography.displayMedium.copy(fontSize = 38.sp))
+        Text("NEW COUNTRY!", style = MaterialTheme.typography.displayMedium.copy(fontSize = 38.sp), color = PlateYellow)
         Text(
           country.name, color = Color.White, style = MaterialTheme.typography.headlineMedium,
           modifier = Modifier.padding(top = 4.dp),

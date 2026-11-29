@@ -26,7 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -62,14 +62,13 @@ import com.platehunt.app.data.ThemeMode
 import com.platehunt.app.data.User
 import com.platehunt.app.ui.components.Avatar
 import com.platehunt.app.ui.components.CelebrationOverlay
-import com.platehunt.app.ui.components.GlowBackground
+import com.platehunt.app.ui.components.AppBackground
 import com.platehunt.app.ui.components.SectionLabel
-import com.platehunt.app.ui.theme.AccentGradient
 import com.platehunt.app.ui.theme.LocalGlass
 
 private enum class Tab(val label: String, val icon: ImageVector) {
   TRIPS("Trips", Icons.Rounded.DirectionsCar),
-  SUMMARY("Summary", Icons.Rounded.AutoAwesome),
+  SUMMARY("Summary", Icons.Rounded.BarChart),
 }
 
 const val PRIVACY_URL = "https://platehunt-game.web.app/privacy"
@@ -88,7 +87,7 @@ fun PlateHuntRoot(vm: AppViewModel, pendingJoinCode: String?, onJoinCodeConsumed
 
   Box(Modifier.fillMaxSize()) {
     when (val a = auth) {
-      AuthState.Loading -> GlowBackground { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+      AuthState.Loading -> AppBackground { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
       AuthState.SignedOut -> SignInScreen(vm)
       is AuthState.SignedIn -> SignedInApp(vm, a.user, pendingJoinCode, onJoinCodeConsumed)
     }
@@ -127,7 +126,7 @@ private fun SignedInApp(vm: AppViewModel, user: User, pendingJoinCode: String?, 
     if (inTrip && openTrip != null) {
       TripDetailScreen(openTrip, user, vm) { openTripId = null }
     } else {
-      GlowBackground {
+      AppBackground {
         val padding = PaddingValues(top = 0.dp, bottom = 96.dp)
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
           AnimatedContent(tab, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "tab") { t ->
@@ -160,7 +159,7 @@ private fun FloatingTabBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Mod
       .navigationBarsPadding()
       .padding(bottom = 16.dp)
       .clip(CircleShape)
-      .background(if (glass.isDark) Color(0xFF16161F).copy(alpha = 0.92f) else Color.White.copy(alpha = 0.94f))
+      .background(if (glass.isDark) Color(0xFF1C1C1E).copy(alpha = 0.94f) else Color.White.copy(alpha = 0.94f))
       .border(1.dp, glass.cardBorder, CircleShape)
       .padding(6.dp),
     horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -170,7 +169,7 @@ private fun FloatingTabBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Mod
       Row(
         Modifier
           .clip(CircleShape)
-          .then(if (on) Modifier.background(AccentGradient) else Modifier)
+          .then(if (on) Modifier.background(MaterialTheme.colorScheme.primary) else Modifier)
           .clickable { onSelect(t) }
           .padding(horizontal = 22.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

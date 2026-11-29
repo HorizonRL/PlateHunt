@@ -28,9 +28,7 @@ import com.platehunt.app.data.Stats
 import com.platehunt.app.data.Trip
 import com.platehunt.app.ui.components.FlagCircle
 import com.platehunt.app.ui.components.GlassCard
-import com.platehunt.app.ui.components.GradientText
 import com.platehunt.app.ui.components.SectionLabel
-import com.platehunt.app.ui.theme.AccentGradientSoft
 import com.platehunt.app.ui.theme.LocalGlass
 import java.text.NumberFormat
 import java.util.Locale
@@ -54,13 +52,13 @@ fun SummaryScreen(trips: List<Trip>, contentPadding: PaddingValues) {
     item {
       Column {
         SectionLabel("All trips")
-        GradientText("Summary", MaterialTheme.typography.headlineLarge)
+        Text("Summary", style = MaterialTheme.typography.headlineLarge)
       }
     }
     item {
       GlassCard(Modifier.fillMaxWidth()) {
         SectionLabel("Unique countries")
-        GradientText("${s.uniqueCountries}", MaterialTheme.typography.displayLarge)
+        Text("${s.uniqueCountries}", style = MaterialTheme.typography.displayLarge)
         Text(
           "$europeFound of ${Countries.europe.size} in Europe",
           style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -70,7 +68,7 @@ fun SummaryScreen(trips: List<Trip>, contentPadding: PaddingValues) {
         Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(glass.subtle)) {
           Box(
             Modifier.fillMaxWidth(europeFound / Countries.europe.size.toFloat()).height(10.dp)
-              .clip(CircleShape).background(AccentGradientSoft),
+              .clip(CircleShape).background(MaterialTheme.colorScheme.primary),
           )
         }
       }
@@ -92,7 +90,7 @@ fun SummaryScreen(trips: List<Trip>, contentPadding: PaddingValues) {
               s.bestTripName, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f),
               maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
-            GradientText("${s.bestTripCount}", MaterialTheme.typography.headlineLarge)
+            Text("${s.bestTripCount}", style = MaterialTheme.typography.headlineLarge)
           }
           Text(
             if (s.bestTripCount == 1) "country" else "countries",
@@ -138,6 +136,6 @@ fun SummaryScreen(trips: List<Trip>, contentPadding: PaddingValues) {
 private fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
   GlassCard(modifier) {
     SectionLabel(label)
-    GradientText(value, MaterialTheme.typography.displayMedium, Modifier.padding(top = 4.dp))
+    Text(value, style = MaterialTheme.typography.displayMedium, modifier = Modifier.padding(top = 4.dp))
   }
 }

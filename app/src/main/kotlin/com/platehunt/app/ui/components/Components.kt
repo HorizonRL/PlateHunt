@@ -1,12 +1,5 @@
 package com.platehunt.app.ui.components
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,13 +22,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -43,31 +33,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.platehunt.app.ui.theme.AccentGradient
 import com.platehunt.app.ui.theme.EuBlue
 import com.platehunt.app.ui.theme.EuYellow
 import com.platehunt.app.ui.theme.LocalGlass
-import kotlin.math.cos
-import kotlin.math.sin
 
-/** Soft drifting neon glows behind every screen. */
+/** Plain app background every screen draws on. */
 @Composable
-fun GlowBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-  val glass = LocalGlass.current
-  val t by rememberInfiniteTransition(label = "glow").animateFloat(
-    0f, (2 * Math.PI).toFloat(),
-    infiniteRepeatable(tween(18000, easing = LinearEasing), RepeatMode.Restart), label = "t",
-  )
-  Box(modifier.fillMaxSize().background(glass.background)) {
-    Canvas(Modifier.fillMaxSize()) {
-      val r = size.minDimension * 0.75f
-      val a = Offset(size.width * (0.2f + 0.1f * cos(t)), size.height * (0.12f + 0.05f * sin(t)))
-      val b = Offset(size.width * (0.9f + 0.08f * sin(t)), size.height * (0.55f + 0.06f * cos(t)))
-      drawCircle(Brush.radialGradient(listOf(glass.glowA, Color.Transparent), a, r), r, a)
-      drawCircle(Brush.radialGradient(listOf(glass.glowB, Color.Transparent), b, r), r, b)
-    }
-    content()
-  }
+fun AppBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+  Box(modifier.fillMaxSize().background(LocalGlass.current.background), content = content)
 }
 
 @Composable
@@ -90,9 +63,9 @@ fun GlassCard(
   )
 }
 
-/** Pill button filled with the signature violet→pink→cyan gradient. */
+/** Solid accent pill button. */
 @Composable
-fun GradientButton(
+fun PrimaryButton(
   text: String,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
@@ -103,7 +76,7 @@ fun GradientButton(
     modifier
       .height(56.dp)
       .clip(CircleShape)
-      .background(AccentGradient)
+      .background(MaterialTheme.colorScheme.primary)
       .alpha(if (enabled) 1f else 0.5f)
       .clickable(enabled = enabled, onClick = onClick)
       .padding(horizontal = 24.dp),
@@ -166,12 +139,6 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
   )
 }
 
-/** Text painted with the accent gradient. */
-@Composable
-fun GradientText(text: String, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier) {
-  Text(text, modifier = modifier, style = style.copy(brush = AccentGradient))
-}
-
 @Composable
 fun Chip(text: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
   val glass = LocalGlass.current
@@ -191,7 +158,7 @@ fun Chip(text: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = n
 @Composable
 fun Avatar(name: String, size: Dp = 28.dp) {
   Box(
-    Modifier.size(size).clip(CircleShape).background(AccentGradient),
+    Modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
     contentAlignment = Alignment.Center,
   ) {
     Text(

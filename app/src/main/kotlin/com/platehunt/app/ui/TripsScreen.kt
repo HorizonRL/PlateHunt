@@ -45,8 +45,7 @@ import com.platehunt.app.ui.components.Avatar
 import com.platehunt.app.ui.components.Chip
 import com.platehunt.app.ui.components.EmptyState
 import com.platehunt.app.ui.components.GlassCard
-import com.platehunt.app.ui.components.GradientButton
-import com.platehunt.app.ui.components.GradientText
+import com.platehunt.app.ui.components.PrimaryButton
 import com.platehunt.app.ui.components.SectionLabel
 
 @Composable
@@ -75,7 +74,7 @@ fun TripsScreen(
       Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
           SectionLabel("Hey ${user.name.substringBefore(' ')} 👋")
-          GradientText("Your trips", MaterialTheme.typography.headlineLarge)
+          Text("Your trips", style = MaterialTheme.typography.headlineLarge)
         }
         Box(Modifier.size(44.dp)) {
           androidx.compose.material3.IconButton(onClick = onProfile) { Avatar(user.name, 40.dp) }
@@ -84,7 +83,7 @@ fun TripsScreen(
     }
     item {
       Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        GradientButton(
+        PrimaryButton(
           "New trip", Modifier.weight(1f),
           leading = { Icon(Icons.Rounded.Add, null, tint = Color.White, modifier = Modifier.padding(end = 6.dp)) },
         ) { showNew = true }
@@ -133,7 +132,7 @@ private fun TripCard(trip: Trip, me: User, onClick: () -> Unit) {
         }
       }
       Column(horizontalAlignment = Alignment.End) {
-        GradientText("${trip.count}", MaterialTheme.typography.headlineLarge)
+        Text("${trip.count}", style = MaterialTheme.typography.headlineLarge)
         Text(if (trip.count == 1) "country" else "countries", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
     }
