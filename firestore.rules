@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMember() { return signedIn() && request.auth.uid in resource.data.memberUids; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function onlyMyName() {
+      return request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([request.auth.uid]);
+    }
+
+    match /trips/{tripId} {
+      allow read: if isMember();
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80;
+
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      allow update: if
+        // Any member plays the game: add/remove plates, rename, set the trip's country.
+        (isMember()
+          && changed().hasOnly(['name', 'locationCode', 'plates'])
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 80)
+        // The owner can manage members (but never hand over ownership or change the code).
+        || (signedIn() && resource.data.ownerUid == request.auth.uid
+          && !changed().hasAny(['ownerUid', 'inviteCode']))
+        // Join with the shared code: you may only add yourself.
+        || (signedIn()
+          && changed().hasOnly(['memberUids', 'memberNames', 'joinCode'])
+          && request.resource.data.joinCode == resource.data.inviteCode
+          && request.resource.data.memberUids.toSet()
+               == resource.data.memberUids.toSet().union([request.auth.uid].toSet())
+          && onlyMyName())
+        // Leave a shared trip: you may only remove yourself.
+        || (isMember()
+          && changed().hasOnly(['memberUids', 'memberNames'])
+          && request.resource.data.memberUids.toSet()
+               == resource.data.memberUids.toSet().difference([request.auth.uid].toSet())
+          && onlyMyName());
+    }
+
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
