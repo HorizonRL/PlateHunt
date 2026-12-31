@@ -1,6 +1,18 @@
-# PlateHunt 🚗
+<div align="center">
 
-Spot licence plates from other countries while you travel, and collect them all with friends.
+# PlateHunt
+
+**Spot licence plates from other countries while you travel, and collect them all with friends.**
+
+![status: in progress](https://img.shields.io/badge/status-in%20progress-e3a008) ![Android: Kotlin](https://img.shields.io/badge/Android-Kotlin-7f52ff) ![Firebase: sync](https://img.shields.io/badge/Firebase-sync-f5820d)
+
+<img src="docs/media/demo.gif" width="300" alt="Sign-in, a trip with five countries, a new country celebration and the summary">
+
+</div>
+
+> **Status:** the app builds and its tests pass. Not on Google Play yet, see [Publishing](#publishing-to-google-play).
+
+## Features
 
 - **Trips**: each trip is a set of unique countries (keyed by the plate's distinguishing sign: `D`, `NL`, `CH`…).
 - **Autocomplete** by plate code or country name, including local names and accents (`deutsch`, `osterreich`, `Holland`, `GB`→UK).
@@ -11,6 +23,10 @@ Spot licence plates from other countries while you travel, and collect them all 
 - Light / dark / auto theme. Works offline and syncs when back online.
 
 Stack: Kotlin, Jetpack Compose (Material 3), Firebase Auth + Cloud Firestore, Credential Manager.
+
+## Screenshots
+
+<img src="store/screenshots/2-trip-dark.png" width="240" alt="A trip with five countries"> <img src="store/screenshots/3-new-country.png" width="240" alt="New country celebration"> <img src="store/screenshots/4-summary.png" width="240" alt="Summary of all trips">
 
 ## Project layout
 
