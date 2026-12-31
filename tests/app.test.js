@@ -57,3 +57,8 @@ test('every flag is saved for offline use', () => {
   const saved = sw.match(/FLAGS = '(.*)'/)[1].split(' ');
   assert.deepEqual(saved, [...new Set(all.map((c) => c.iso))].sort());
 });
+
+test('every icon in the manifest exists', () => {
+  const { icons } = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  for (const i of icons) assert.ok(existsSync(new URL(`../${i.src}`, import.meta.url)), i.src);
+});
