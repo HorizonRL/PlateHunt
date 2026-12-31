@@ -1,5 +1,5 @@
 // Security-rule tests for trips/invites. Run from the repo root:
-//   firebase emulators:exec --only firestore --project demo-platehunt "node rules-test/test.mjs"
+//   npm run test:rules   (after npm install in rules-test/)
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import {
@@ -9,7 +9,7 @@ import {
 
 const env = await initializeTestEnvironment({
   projectId: 'demo-platehunt',
-  firestore: { rules: readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8'), host: '127.0.0.1', port: 8080 },
+  firestore: { rules: readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8') },
 });
 
 const owner = env.authenticatedContext('alice').firestore();
@@ -23,7 +23,7 @@ async function check(name, p) {
   catch (e) { console.error('  ✗', name, '\n   ', e.message); process.exitCode = 1; }
 }
 
-// Owner creates a trip + invite, exactly like TripRepository.createTrip
+// Owner creates a trip + invite, exactly like js/store.js createTrip
 const batch = writeBatch(owner);
 batch.set(doc(owner, 'trips/t1'), {
   name: 'Alps', ownerUid: 'alice', memberUids: ['alice'], memberNames: { alice: 'Alice' },
@@ -43,7 +43,7 @@ await check('stranger cannot add someone else', assertFails(setDoc(doc(stranger,
 await check('anyone signed in can look up an invite', assertSucceeds(getDoc(doc(friend, 'invites/ABC234'))));
 await check('cannot list invites', assertFails(getDocs(collection(friend, 'invites'))));
 
-// Friend joins exactly like TripRepository.joinTrip
+// Friend joins exactly like js/store.js joinTrip
 await check('friend joins with the code', assertSucceeds(setDoc(doc(friend, 'trips/t1'),
   { memberUids: arrayUnion('bob'), memberNames: { bob: 'Bob' }, joinCode: 'ABC234' }, { merge: true })));
 await check('friend can read trip', assertSucceeds(getDoc(doc(friend, 'trips/t1'))));
@@ -56,7 +56,7 @@ await check('friend cannot kick the owner', assertFails(updateDoc(doc(friend, 't
 await check('friend cannot delete the trip', assertFails(deleteDoc(doc(friend, 'trips/t1'))));
 await check('a user cannot list trips they are not in', assertFails(getDocs(query(collection(stranger, 'trips'), where('memberUids', 'array-contains', 'bob')))));
 
-// Friend leaves exactly like TripRepository.leaveTrip
+// Friend leaves exactly like js/store.js leaveTrip
 await check('friend leaves', assertSucceeds(updateDoc(doc(friend, 'trips/t1'), { memberUids: arrayRemove('bob'), 'memberNames.bob': deleteField() })));
 await check('friend no longer reads trip', assertFails(getDoc(doc(friend, 'trips/t1'))));
 

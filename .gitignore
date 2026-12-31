@@ -1,20 +1,8 @@
-*.iml
-.gradle
-/local.properties
-/.idea
 .DS_Store
-/build
-/app/build
-/app/release
-/captures
-.externalNativeBuild
-.cxx
-.kotlin
-firebase-debug.log
-firestore-debug.log
-# Secrets: keep these out of git and back them up somewhere safe
+.firebase/
+*-debug.log
+node_modules/
+# Signing files of the old Android app: secret, never commit
 keystore.properties
 *.jks
 *.keystore
-rules-test/node_modules
-.firebase/

@@ -2,7 +2,12 @@
   "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
   "hosting": {
     "public": "hosting",
-    "cleanUrls": true,
-    "ignore": ["firebase.json", "**/.*"]
-  }
+    "ignore": ["**/.*"],
+    "redirects": [
+      { "source": "/delete-account", "destination": "https://horizonrl.github.io/PlateHunt/privacy.html", "type": 302 },
+      { "source": "/privacy", "destination": "https://horizonrl.github.io/PlateHunt/privacy.html", "type": 302 },
+      { "source": "/", "destination": "https://horizonrl.github.io/PlateHunt/", "type": 302 }
+    ]
+  },
+  "emulators": { "auth": { "port": 9099 }, "firestore": { "port": 8282 }, "ui": { "enabled": false }, "singleProjectMode": true }
 }

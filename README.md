@@ -4,85 +4,68 @@
 
 **Spot licence plates from other countries while you travel, and collect them all with friends.**
 
-![status: in progress](https://img.shields.io/badge/status-in%20progress-e3a008) ![Android: Kotlin](https://img.shields.io/badge/Android-Kotlin-7f52ff) ![Firebase: sync](https://img.shields.io/badge/Firebase-sync-f5820d)
+![web app](https://img.shields.io/badge/web%20app-no%20build%20step-1f5bd8) ![works offline](https://img.shields.io/badge/works-offline-2ba84a) ![Firebase: sync](https://img.shields.io/badge/Firebase-sync-f5820d)
 
-<img src="docs/media/demo.gif" width="300" alt="Sign-in, a trip with five countries, a new country celebration and the summary">
+[**Open PlateHunt**](https://horizonrl.github.io/PlateHunt/)
+
+<img src="docs/media/demo.gif" width="300" alt="Starting a trip, spotting a Turkish plate, a new country celebration, then the trip list and summary">
 
 </div>
 
-> **Status:** the app builds and its tests pass. Not on Google Play yet, see [Publishing](#publishing-to-google-play).
-
 ## Features
 
-- **Trips**: each trip is a set of unique countries (keyed by the plate's distinguishing sign: `D`, `NL`, `CH`…).
-- **Autocomplete** by plate code or country name, including local names and accents (`deutsch`, `osterreich`, `Holland`, `GB`→UK).
-- **Trip country (optional)**: shows how far each plate is from home, in km, capital to capital.
-- **Celebration** (confetti, haptics) when a country is new across *all* your trips.
-- **Summary tab**: unique countries, total trips, best trip, average per trip, farthest plate, Europe collection.
-- **Google sign-in** + **shared trips**: share a 6-letter code (or `platehunt://join/CODE` link); everyone can add plates live.
-- Light / dark / auto theme. Works offline and syncs when back online.
-
-Stack: Kotlin, Jetpack Compose (Material 3), Firebase Auth + Cloud Firestore, Credential Manager.
+- **Trips:** each trip collects unique countries, by the letters on the plate (`D`, `NL`, `CH`…).
+- **Fast search** by plate code or country name, including local names (`deutsch`, `osterreich`, `Holland`, `GB`).
+- **Distances:** set the trip's country to see how far each plate is from home, capital to capital.
+- **Celebration** when a country is new across all your trips.
+- **Summary:** unique countries, best trip, average per trip, farthest plate and your Europe collection.
+- **Hunt together:** share a 6-letter code or a link, and everyone's plates appear live.
+- **Works without signal** after the first visit, and syncs when you're back online.
+- Light, dark or automatic theme. On a phone, use "Add to Home Screen" to install it.
 
 ## Screenshots
 
-<img src="store/screenshots/2-trip-dark.png" width="240" alt="A trip with five countries"> <img src="store/screenshots/3-new-country.png" width="240" alt="New country celebration"> <img src="store/screenshots/4-summary.png" width="240" alt="Summary of all trips">
+<img src="docs/media/trips.png" width="200" alt="The list of trips"> <img src="docs/media/trip.png" width="200" alt="A trip, sorted by distance"> <img src="docs/media/new-country.png" width="200" alt="New country celebration"> <img src="docs/media/summary.png" width="200" alt="Summary of all trips">
 
-## Project layout
+## Run it locally
+
+You need Node.js 22 or newer, the [Firebase CLI](https://firebase.google.com/docs/cli), Java (for the emulators) and any static web server.
+
+```sh
+npm run emulators
+python -m http.server 4173 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:4173. On that address the app uses the local emulators, never real data.
+
+## Test
+
+```sh
+npm test
+npm --prefix rules-test install
+npm run test:rules
+```
+
+The first command tests search, distances and statistics. The last one tests the database security rules.
+
+## Code
 
 | Path | What |
 |---|---|
-| `app/src/main/kotlin/com/platehunt/app/data/Countries.kt` | Plate codes, names, aliases, coordinates, search, distance |
-| `app/src/main/kotlin/com/platehunt/app/data/Repositories.kt` | Firebase Auth, Firestore trips/invites, settings |
-| `app/src/main/kotlin/com/platehunt/app/ui/` | Screens: sign-in, trips, trip detail, summary |
-| `firestore.rules` | Security rules (members-only trips, join-by-code, leave) |
-| `hosting/` | Privacy policy + account deletion pages (https://platehunt-game.web.app) |
+| `js/app.js` | Screens, dialogs and actions |
+| `js/store.js` | Google sign-in and trips in Firestore |
+| `js/countries.js`, `js/stats.js` | Plate codes, search, distances and statistics |
+| `sw.js` | Offline support. Raise the version in `CACHE` when you change a flag |
+| `firestore.rules` | Who can read and change a trip |
 
-## Firebase (already set up)
+## Deploy
 
-- Project: `platehunt-game` (console: https://console.firebase.google.com/project/platehunt-game)
-- Android app `com.platehunt.app`, Google sign-in enabled, Firestore in `eur3` (Europe).
-- Client config lives in `firebase.properties` (not secret; it ships in the APK).
-- Registered SHA-1s: debug key and the upload key.
+GitHub Pages serves the `main` branch as it is, so a push publishes the app. Deploy changed rules with
+`firebase deploy --only firestore`.
 
-Deploy rule or page changes:
+The Firebase project is `platehunt-game`. A new web address must be added there under
+*Authentication → Settings → Authorized domains*, or Google sign-in refuses it.
 
-```powershell
-firebase deploy --only firestore,hosting
-```
+## Credits
 
-## Build
-
-```powershell
-.\gradlew testDebugUnitTest assembleDebug
-.\gradlew bundleRelease
-```
-
-The release bundle is `app/build/outputs/bundle/release/app-release.aab`, signed with the **upload key**.
-
-### ⚠️ The upload key: back it up
-
-`platehunt-upload.jks` and `keystore.properties` (password inside) are git-ignored. Copy both
-somewhere safe, like a password manager. If you lose them you can ask Google to reset the upload key, but it's a hassle.
-
-## Publishing to Google Play
-
-1. Create a developer account at https://play.google.com/console (one-time $25).
-2. **Create app** → name `PlateHunt`, Game, Free.
-3. **Testing → Internal testing → Create release** → upload `app-release.aab`. Accept **Play App Signing**.
-4. **Important for Google sign-in:** Play re-signs the app with its own key. Copy the **App signing key SHA-1** from
-   *Test and release → App integrity → App signing*, then register it:
-   ```powershell
-   firebase apps:android:sha:create 1:588383647899:android:f11395aba0ecf85a45ae3e <SHA1> --project platehunt-game
-   ```
-   Without this, sign-in fails in the Play-installed app.
-5. Store listing: short description, screenshots (phone), 512×512 icon, 1024×500 feature graphic.
-6. App content:
-   - Privacy policy: `https://platehunt-game.web.app/privacy`
-   - Account deletion URL: `https://platehunt-game.web.app/delete-account`
-   - Data safety: collects **name, email, user IDs** (account management, app functionality); data is encrypted
-     in transit; users can request deletion; not shared with third parties.
-   - Ads: none. Target audience: 13+.
-7. New personal developer accounts must run a closed test (12+ testers for 14 days) before production access.
-
-For each new release, bump `versionCode` (and `versionName`) in `app/build.gradle.kts`.
+Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT licence (`flags/LICENSE`).
